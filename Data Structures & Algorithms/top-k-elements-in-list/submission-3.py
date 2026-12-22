@@ -1,11 +1,14 @@
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        count = {}
-        for num in nums:
-            count[num] = count.get(num,0)+1
-
-        ranked = sorted(count.items(), key=lambda pair: pair[1])
+        map = {}
         output = []
-        for pair in ranked[-k:]:
-            output.append(pair[0])
+        for i in nums:
+            if i in map:
+                map[i] = map[i]+1
+            else:
+                map[i] = 1
+        map = sorted(map, key=map.get, reverse = True)
+        print(map)
+        for i in range(k):
+            output.append(map[i])
         return output
