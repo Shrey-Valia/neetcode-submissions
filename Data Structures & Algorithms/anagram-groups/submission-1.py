@@ -1,7 +1,10 @@
 class Solution:
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        res = defaultdict(list)
-        for s in strs:
-            sortedS = ''.join(sorted(s))
-            res[sortedS].append(s)
-        return list(res.values())
+        map = {}
+        for i, n in enumerate(strs):
+            key = "".join(sorted(n))
+            if key in map:
+                map[key].append(n)
+            else:
+                map[key] = [n]
+        return(list(map.values()))
